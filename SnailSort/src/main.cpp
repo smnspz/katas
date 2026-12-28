@@ -16,7 +16,9 @@ std::vector<int> SnailSort::Sort(const std::vector<std::vector<int>> &list, cons
 
     // Initializations
     std::vector<int> sortedList;
-    size_t rowIndex = 1u;
+    //size_t rowIndex = 1u;
+    size_t rowIndex = 0u;
+    /*
 
     // Always keep the first row
     std::move(list[0].begin(), list[0].end(), std::back_inserter(sortedList));
@@ -40,6 +42,13 @@ std::vector<int> SnailSort::Sort(const std::vector<std::vector<int>> &list, cons
     for (size_t columnIndex = 1u; columnIndex < list[1].size() - 1; ++columnIndex)
     {
         sortedList.push_back(std::move(list[1][columnIndex]));
+    }
+    */
+
+
+    for (size_t column = 0u; column < list.size(); ++column)
+    {
+        sortedList.push_back(std::move(list[rowIndex][column]));
     }
 
     // Return the sorted list
